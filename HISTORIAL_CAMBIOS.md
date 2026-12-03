@@ -2,6 +2,26 @@
 
 Este documento registra cronológicamente todos los cambios, mejoras, correcciones y actualizaciones realizadas en la plataforma web y base de datos del proyecto. Nota: en entradas anteriores al 2026-09-10 el proyecto se refería a sí mismo internamente como "REMAC" — se dejó tal cual en el cuerpo de esas entradas por ser un registro histórico, aunque el nombre ya no se usa (ver entrada del 2026-09-10).
 
+## 📅 [2026-12-03c] — Vista previa en vivo también en "Avisos y promociones"
+
+### 🤔 Contexto
+Tras volver a poner la vista previa de "Contenidos de Portada" (ver entrada anterior), el usuario pidió lo mismo para "Avisos y promociones".
+
+### 🔍 Causas y 🔧 Cambios
+
+**El panel `#cfg-avisos` (`web/admin.html`) gana una tercera columna.** Antes era `cfg-grid-2` (formulario | lista de avisos publicados, dos columnas iguales); ahora es `cfg-grid-preview` con `1fr 1fr 380px` — misma clase que ya colapsa sola en celular (una sola columna, sin tocar su regla). La columna nueva usa el mismo rótulo en mayúsculas, el mismo borde naranja de 2px y el mismo puntito verde que ya tienen Contactos/Tema/Portada.
+
+**A diferencia de la de Portada, esta NO es un iframe.** Un aviso es una sola tarjeta (no una página completa con nav/hero/contador), así que alcanza con reusar las mismas clases CSS que ya pinta `renderCampaigns()` en `index.html` para la sección pública de Campañas (`.campaign-card`, `.campaign-banner`, `.campaign-desc`, etc. — ya viven en `styles.css`, que `admin.html` ya carga) en vez de duplicar el diseño a mano o meter otro iframe. `renderAvisoPreview()` (nueva, `admin-config-contenido.js`) arma esa misma tarjeta leyendo título/descripción/fechas/imagen del formulario — si no hay imagen, usa el mismo ícono 📢 y color naranja que `saveAviso()` ya manda por default al guardar, para que la vista previa nunca muestre algo distinto de lo que en realidad se va a publicar.
+- Se actualiza con un solo listener de `input` delegado en el panel (`initAvisoPreview()`, llamado desde `switchConfig('avisos')` — mismo patrón que ya usa la de Portada) y, aparte, en los 3 momentos en que el formulario cambia sin disparar `input`: al editar un aviso existente (`editAviso()`), al cancelar la edición (`cancelEditAviso()`) y justo después de guardar (`saveAviso()`).
+- La imagen del banner tampoco dispara `input` (se escribe directo con `innerHTML`): se agregó una línea en `applyImageCrop()` (`admin-image-crop.js`) y en la función nueva `quitarVistaPreviaImagen()` (`admin-config-shared.js`, ver entrada del botón "✕" de hoy) que llaman a `renderAvisoPreview()` solo cuando el campo tocado es el del aviso (`aviso-prev`) — no afecta la imagen de Artículos, que no tiene vista previa de tarjeta.
+
+### 🔎 Verificado
+- Con sesión real de superadmin: al entrar a la pestaña ya se ve una tarjeta de ejemplo; escribir en título/descripción/fechas la actualiza al instante; subir una imagen la pone de fondo (y quita el ícono 📢); el botón "✕" para quitarla la regresa al ícono y color naranja de siempre.
+- Se encontró y limpió, sin relación con este cambio, un aviso de prueba (`PRUEBA_quitar_imagen`, id 6) que había quedado sin borrar de una prueba de una sesión anterior — el intento de borrarlo de aquella vez usó `fetch()` directo sin el token de sesión que pide la API, así que fallaba en silencio; se borró ahora con la función real del cliente (`apiEliminarCampana`), que sí manda ese token.
+
+### 📂 Archivos modificados
+- `web/admin.html`, `web/js/admin/admin-config-contenido.js`, `web/js/admin/admin-config-core.js`, `web/js/admin/admin-config-shared.js`, `web/js/admin/admin-image-crop.js`
+
 ## 📅 [2026-12-03b] — Vista previa en vivo de "Contenidos de Portada" (se había quitado, se volvió a pedir)
 
 ### 🤔 Contexto

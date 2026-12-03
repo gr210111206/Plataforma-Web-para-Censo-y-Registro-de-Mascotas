@@ -12,6 +12,7 @@ function switchConfig(tab, navItem) {
   if (tab === 'tema')       { renderThemePreview(); }
   if (tab === 'apariencia') { buildIconSelectors(); }
   if (tab === 'portada')    { initPortadaPreview(); }
+  if (tab === 'avisos')     { initAvisoPreview(); }
 }
 
 /* ══════════════════════════════════════════════════ */

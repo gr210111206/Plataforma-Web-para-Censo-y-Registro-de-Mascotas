@@ -193,6 +193,10 @@ function applyImageCrop() {
 
   const el = document.getElementById(s.targetPrevId);
   if (el) el.innerHTML = htmlVistaPreviaRecorte(optimized, 'Vista previa de la imagen', s.targetPrevId);
+  // La vista previa del aviso (tarjeta .campaign-card) no se entera sola
+  // de este cambio: no es un <input>/<textarea>, así que el listener de
+  // 'input' delegado en initAvisoPreview() nunca lo detecta.
+  if (s.targetPrevId === 'aviso-prev' && typeof renderAvisoPreview === 'function') renderAvisoPreview();
   cropState = null;
   closeModal('modal-image-crop');
   showToast('Imagen ajustada', 'success');

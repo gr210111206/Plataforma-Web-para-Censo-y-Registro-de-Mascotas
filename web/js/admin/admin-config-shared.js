@@ -19,6 +19,7 @@ function quitarVistaPreviaImagen(prevId) {
   document.getElementById(prevId).innerHTML = '';
   const inputId = INPUT_ID_POR_PREV[prevId];
   if (inputId) document.getElementById(inputId).value = '';
+  if (prevId === 'aviso-prev' && typeof renderAvisoPreview === 'function') renderAvisoPreview();
 }
 
 function handleDrop(e, inputId) {

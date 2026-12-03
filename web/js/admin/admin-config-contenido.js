@@ -134,6 +134,56 @@ async function resetSEO() {
 /* ══════════════════════════════════════════════════ */
 let editingAvisoId = null;
 
+/* ── Vista previa del aviso: la misma tarjeta (clases .campaign-card…)
+   que renderCampaigns() pinta en index.html para la sección pública de
+   Campañas — se reusan las clases en vez de inventar un diseño aparte,
+   así que si el diseño real cambia algún día, esta vista previa también
+   cambia sola con el mismo CSS. ── */
+function formatDateCorta(d) {
+  const date = new Date(d + 'T12:00:00');
+  return date.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function renderAvisoPreview() {
+  const cont = document.getElementById('avisoPreviewCard');
+  if (!cont) return;
+  const titulo = document.getElementById('aviso-titulo').value.trim() || 'Título del aviso';
+  const desc   = document.getElementById('aviso-desc').value.trim() || 'La descripción del aviso aparecerá aquí...';
+  const inicio = document.getElementById('aviso-inicio').value;
+  const fin    = document.getElementById('aviso-fin').value;
+  const imgEl  = document.querySelector('#aviso-prev img');
+  const bg = imgEl
+    ? `background-image:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55)), url('${imgEl.src}'); background-size:cover; background-position:center;`
+    : `background:#F27A00;`; // mismos valores por defecto que ya manda saveAviso()
+  const fechaTxt = inicio ? formatDateCorta(inicio) + (fin ? ` — ${formatDateCorta(fin)}` : '') : '';
+
+  cont.innerHTML = `
+    <div class="campaign-card">
+      <div class="campaign-banner" style="${bg}">
+        ${imgEl ? '' : '<div class="campaign-icon">📢</div>'}
+        <div class="campaign-banner-text">
+          <div class="campaign-banner-tag">Campaña activa</div>
+          <div class="campaign-banner-title">${escapeHtml(titulo)}</div>
+        </div>
+      </div>
+      <div class="campaign-body">
+        <p class="campaign-desc">${escapeHtml(desc)}</p>
+        <div class="campaign-footer">
+          <span class="campaign-date">${fechaTxt ? `<svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg> ${fechaTxt}` : ''}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function initAvisoPreview() {
+  renderAvisoPreview();
+  const panel = document.getElementById('cfg-avisos');
+  if (!panel || panel.dataset.previewWired) return;
+  panel.dataset.previewWired = '1';
+  panel.addEventListener('input', (e) => {
+    if (e.target.matches('input, textarea')) renderAvisoPreview();
+  });
+}
+
 async function saveAviso() {
   const titulo = document.getElementById('aviso-titulo').value.trim();
   const desc   = document.getElementById('aviso-desc').value.trim();
@@ -172,6 +222,7 @@ async function saveAviso() {
     document.getElementById('aviso-inicio').value = '';
     document.getElementById('aviso-fin').value = '';
     document.getElementById('aviso-prev').innerHTML = '';
+    renderAvisoPreview();
   } catch (err) {
     showToast(`${err.message}`, 'error');
   }
@@ -207,6 +258,7 @@ function editAviso(id) {
   document.getElementById('avisoSaveBtn').innerHTML = ICON_SAVE + ' Guardar cambios';
   document.getElementById('avisoCancelBtn').style.display = 'inline-flex';
   document.getElementById('aviso-titulo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  renderAvisoPreview();
 }
 function cancelEditAviso() {
   editingAvisoId = null;
@@ -217,6 +269,7 @@ function cancelEditAviso() {
   document.getElementById('aviso-prev').innerHTML = '';
   document.getElementById('avisoSaveBtn').innerHTML = ICON_SEND + ' Publicar aviso';
   document.getElementById('avisoCancelBtn').style.display = 'none';
+  renderAvisoPreview();
 }
 async function deleteAviso(id) {
   const a = avisoData.find(x => x.id === id);

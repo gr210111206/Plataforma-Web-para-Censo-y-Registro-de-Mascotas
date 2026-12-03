@@ -2022,7 +2022,7 @@ Artículo 4. Los dueños de mascotas son responsables de los daños que éstas p
 
       <!-- TAB: Avisos y promociones -->
       <div class="config-panel" id="cfg-avisos">
-        <div class="cfg-grid-2" style="gap:24px; align-items:start;">
+        <div class="cfg-grid-preview" style="display:grid; grid-template-columns:1fr 1fr 380px; gap:24px; align-items:start;">
           <!-- Formulario -->
           <div style="background:white; border:1px solid var(--gray-4); border-radius:var(--radius-lg); padding:24px;">
             <h3 style="font-size:1rem; margin-bottom:16px; font-weight:700; display:flex; align-items:center; gap:8px;"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg> Avisos y promociones</h3>
@@ -2069,6 +2069,19 @@ Artículo 4. Los dueños de mascotas son responsables de los daños que éstas p
           <div>
             <h4 style="font-size:.88rem; margin-bottom:12px; color:var(--gray-1);">Avisos publicados</h4>
             <div id="avisosList" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+
+          <!-- ── Vista previa (como se ve en la portada pública) ── -->
+          <div style="position:sticky; top:16px;">
+            <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:.82rem; color:var(--gray-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;">
+              Vista previa del aviso
+            </div>
+            <div style="background:#f8f9fa; border-radius:var(--radius-lg); padding:18px; border:2px solid var(--orange);">
+              <div id="avisoPreviewCard"><!-- rendered by JS --></div>
+            </div>
+            <div style="font-size:.72rem; color:var(--gray-2); margin-top:8px; text-align:center; display:flex; align-items:center; justify-content:center; gap:6px;">
+              <svg width="8" height="8" viewBox="0 0 8 8" style="flex-shrink:0;"><circle cx="4" cy="4" r="4" fill="var(--green)" /></svg> Se actualiza mientras escribes, antes de guardar
+            </div>
           </div>
         </div>
       </div>
