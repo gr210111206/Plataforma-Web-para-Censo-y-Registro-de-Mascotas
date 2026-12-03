@@ -11,6 +11,7 @@ function switchConfig(tab, navItem) {
   if (tab === 'seo')        { updateSeoPreview(); renderSeoChecklist(); }
   if (tab === 'tema')       { renderThemePreview(); }
   if (tab === 'apariencia') { buildIconSelectors(); }
+  if (tab === 'portada')    { initPortadaPreview(); }
 }
 
 /* ══════════════════════════════════════════════════ */

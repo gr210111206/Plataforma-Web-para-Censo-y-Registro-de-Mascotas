@@ -197,6 +197,7 @@ function showAdmin(name) {
   if (name === 'roles') loadRolesTable();
   if (name === 'usuarios') loadUsuariosTable();
   if (name === 'bitacora') loadBitacora();
+  if (name === 'config') initPortadaPreview();
 
   toggleSidebar(false);
 }

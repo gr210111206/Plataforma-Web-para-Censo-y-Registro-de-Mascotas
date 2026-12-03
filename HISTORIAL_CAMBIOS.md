@@ -2,6 +2,24 @@
 
 Este documento registra cronológicamente todos los cambios, mejoras, correcciones y actualizaciones realizadas en la plataforma web y base de datos del proyecto. Nota: en entradas anteriores al 2026-09-10 el proyecto se refería a sí mismo internamente como "REMAC" — se dejó tal cual en el cuerpo de esas entradas por ser un registro histórico, aunque el nombre ya no se usa (ver entrada del 2026-09-10).
 
+## 📅 [2026-12-03b] — Vista previa en vivo de "Contenidos de Portada" (se había quitado, se volvió a pedir)
+
+### 🤔 Contexto
+En una sesión anterior se había armado una vista previa en vivo para la pestaña "Contenidos de Portada" (un iframe achicado del propio `index.html`, que se actualiza con cada tecla), pero el usuario pidió revertirla por completo poco después. Ahora, viendo que la pestaña "Contactos" sí tiene su propia "Vista previa del footer" (un bloque fijo a la derecha que ya existía desde antes en ese tab), pidió que la de Portada se volviera a poner.
+
+### 🔍 Causas y 🔧 Cambios
+
+**Se restauró la vista previa, ahora con el mismo estilo que ya usan "Contactos" y "Tema visual".** El panel `#cfg-portada` (`web/admin.html`) pasa de una sola columna a la clase ya existente `cfg-grid-preview` (rejilla `1fr 380px`, que ya colapsa sola en pantallas angostas): a la izquierda el formulario de siempre, a la derecha un recuadro fijo (`position:sticky`) con el mismo rótulo en mayúsculas, el mismo borde naranja de 2px y el mismo puntito verde "Se actualiza mientras escribes" que ya tienen los otros dos. La diferencia es el contenido del recuadro: como el Hero es demasiado complejo (imagen, botones, contador) para armarlo a mano con JS como el footer, sigue siendo un iframe real de `index.html` escalado con `transform:scale()` — la misma técnica ya probada antes, con el ajuste de alto (900px internos, igual que la vez pasada) que evita que `.hero { min-height: 88vh }` se infle y se vea estirado.
+- `web/js/admin/admin-preview-portada.js` (recreado): `initPortadaPreview()`, `applyLivePortadaPreview()` (lee `getSiteContentValues()` y escribe directo en los elementos del iframe por id) y `wirePortadaPreviewLiveUpdates()` (un solo listener de `input` en el panel, no uno por campo).
+- Enganchado en los mismos 3 lugares que antes: `showAdmin('config')` y `switchConfig('portada')` (`admin-core.js` / `admin-config-core.js`) para cuando se entra a la pestaña, y `primeConfigFromServer()` (`admin-config-site.js`) para que ya se vea con los datos reales apenas carga el panel, no solo después de tocar un campo.
+- `web/.htaccess`: `X-Frame-Options` vuelve a `SAMEORIGIN` (de `DENY`) y el CSP de prueba (`-Report-Only`) vuelve a `frame-ancestors 'self'` — sin esto el navegador bloquea hasta un iframe del propio sitio. Sigue bloqueando que CUALQUIER OTRO sitio lo enmarque.
+
+### 🔎 Verificado
+- Con sesión real de superadmin contra el Apache + MySQL locales: la vista previa carga con los datos reales (navbar, hero, botones, contadores 73/86/48, foto de la mascota), sin el problema de "estirado" de la vez pasada (medido: `heroHeightInsideIframe: 792` sobre un iframe interno de 900px — proporción correcta) y se actualiza al escribir en un campo (probado con el título del Hero).
+
+### 📂 Archivos modificados
+- `web/admin.html`, `web/js/admin/admin-preview-portada.js` (nuevo), `web/js/admin/admin-core.js`, `web/js/admin/admin-config-core.js`, `web/js/admin/admin-config-site.js`, `web/.htaccess`
+
 ## 📅 [2026-12-03] — Botón para quitar la imagen de la vista previa (Avisos y Artículos) — antes no se podía quitar una vez puesta
 
 ### 🤔 Contexto

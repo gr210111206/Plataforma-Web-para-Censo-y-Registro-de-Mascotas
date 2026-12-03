@@ -49,6 +49,7 @@ async function primeConfigFromServer() {
 
   loadSiteConfig();
   loadSiteContentConfig();
+  applyLivePortadaPreview();
   loadReglamento();
   loadFaqFromServer();
   loadEventosFromServer();

@@ -1757,7 +1757,8 @@
 
       <!-- TAB: Contenidos de Portada (index.html) -->
       <div class="config-panel active" id="cfg-portada">
-        <div style="max-width:960px; display:flex; flex-direction:column; gap:24px;">
+        <div class="cfg-grid-preview" style="display:grid; grid-template-columns:1fr 380px; gap:24px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:24px;">
 
           <div style="background:linear-gradient(135deg, var(--brand-dark-1), var(--brand-dark-3)); border-radius:var(--radius-lg); padding:24px; color:white;">
             <h3 style="font-size:1.2rem; font-family:'Outfit',sans-serif; margin-bottom:6px; color:white; display:flex; align-items:center; gap:8px;"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg> Editor de Contenidos de la Página Principal (index.html)</h3>
@@ -1978,6 +1979,21 @@
               <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg> Restablecer a valores por defecto
             </button>
           </div>
+
+        </div><!-- /formulario -->
+
+        <!-- ── Vista previa ── -->
+        <div style="position:sticky; top:16px;">
+          <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:.82rem; color:var(--gray-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;">
+            Vista previa de la portada
+          </div>
+          <div style="position:relative; width:100%; height:252px; overflow:hidden; border-radius:var(--radius-lg); border:2px solid var(--orange); background:#f4f4f4;">
+            <iframe id="portada-preview-iframe" title="Vista previa de la portada" scrolling="no" style="position:absolute; top:0; left:0; width:1360px; height:900px; border:0; transform:scale(0.2794); transform-origin:top left; pointer-events:none;"></iframe>
+          </div>
+          <div style="font-size:.72rem; color:var(--gray-2); margin-top:8px; text-align:center; display:flex; align-items:center; justify-content:center; gap:6px;">
+            <svg width="8" height="8" viewBox="0 0 8 8" style="flex-shrink:0;"><circle cx="4" cy="4" r="4" fill="var(--green)" /></svg> Se actualiza mientras escribes, antes de guardar
+          </div>
+        </div>
 
         </div>
       </div>
@@ -2880,6 +2896,7 @@ Dirección de Medio Ambiente e Informática Municipal.</textarea>
 <script src="js/admin/admin-init.js"></script>
 <script src="js/admin/admin-config-footer.js"></script>
 <script src="js/admin/admin-config-portada.js"></script>
+<script src="js/admin/admin-preview-portada.js"></script>
 <script src="js/admin/admin-config-apariencia.js"></script>
 <script src="js/admin/admin-config-site.js"></script>
 <!-- Debe cargar AL FINAL: initAdmin() llama a primeConfigFromServer()
