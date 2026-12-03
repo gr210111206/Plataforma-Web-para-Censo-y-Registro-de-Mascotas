@@ -2000,6 +2000,7 @@
 
       <!-- TAB: Reglamento -->
       <div class="config-panel" id="cfg-reglamento">
+        <div class="cfg-grid-preview" style="display:grid; grid-template-columns:1fr 380px; gap:24px; align-items:start;">
         <div style="background:white; border:1px solid var(--gray-4); border-radius:var(--radius-lg); padding:24px; max-width:700px;">
           <h3 style="font-size:1rem; margin-bottom:16px; display:flex; align-items:center; gap:8px;"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg> Reglamento Municipal de Tenencia Responsable</h3>
           <div class="form-group" style="margin-bottom:16px;">
@@ -2017,6 +2018,20 @@ Artículo 3. Queda prohibido el abandono de animales domésticos en la vía púb
 Artículo 4. Los dueños de mascotas son responsables de los daños que éstas puedan ocasionar a terceros.</textarea>
           </div>
           <button class="btn btn-primary" onclick="saveReglamento()"><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg> Guardar cambios</button>
+        </div>
+
+        <!-- ── Vista previa (como se ve en la sección pública de Reglamento) ── -->
+        <div style="position:sticky; top:16px;">
+          <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:.82rem; color:var(--gray-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;">
+            Vista previa del reglamento
+          </div>
+          <div style="background:#f8f9fa; border-radius:var(--radius-lg); padding:18px; border:2px solid var(--orange); max-height:420px; overflow-y:auto;">
+            <div id="reglamentoPreviewCard"><!-- rendered by JS --></div>
+          </div>
+          <div style="font-size:.72rem; color:var(--gray-2); margin-top:8px; text-align:center; display:flex; align-items:center; justify-content:center; gap:6px;">
+            <svg width="8" height="8" viewBox="0 0 8 8" style="flex-shrink:0;"><circle cx="4" cy="4" r="4" fill="var(--green)" /></svg> Se actualiza mientras escribes, antes de guardar
+          </div>
+        </div>
         </div>
       </div>
 

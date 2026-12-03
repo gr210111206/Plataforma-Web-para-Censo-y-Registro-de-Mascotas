@@ -2,6 +2,24 @@
 
 Este documento registra cronológicamente todos los cambios, mejoras, correcciones y actualizaciones realizadas en la plataforma web y base de datos del proyecto. Nota: en entradas anteriores al 2026-09-10 el proyecto se refería a sí mismo internamente como "REMAC" — se dejó tal cual en el cuerpo de esas entradas por ser un registro histórico, aunque el nombre ya no se usa (ver entrada del 2026-09-10).
 
+## 📅 [2026-12-03d] — Vista previa en vivo también en "Reglamento"
+
+### 🤔 Contexto
+Siguiendo con lo mismo de las dos entradas anteriores, el usuario pidió la vista previa también en la pestaña "Reglamento".
+
+### 🔍 Causas y 🔧 Cambios
+
+**Es la más simple de las tres.** La sección pública de Reglamento (`#reglamento` en `index.html`) es solo un título y un bloque de texto con `white-space:pre-line` (ver `applyReglamento()` ahí) — no hace falta ni un iframe (como Portada) ni reusar clases de una tarjeta (como Avisos), alcanza con un mockup de HTML armado a mano, igual que la vista previa del Footer en "Contactos".
+- `web/admin.html`: el panel `#cfg-reglamento` pasa de una sola columna a `cfg-grid-preview` (`1fr 380px`, mismo patrón ya usado en los otros 3), con el recuadro de vista previa (borde naranja, rótulo, puntito verde) a la derecha. Como el contenido puede ser largo (varios artículos), el recuadro lleva `max-height:420px; overflow-y:auto` para que no estire la página — ninguna de las otras vistas previas necesitaba esto porque su contenido real es corto o de alto fijo (un footer, un aviso, el Hero).
+- `renderReglamentoPreview()` + `initReglamentoPreview()` (nuevas, `admin-config-core.js`, junto a `saveReglamento()`/`loadReglamento()`): arman el mismo título + bloque de texto, con `escapeHtml()` en los dos campos (título y contenido pueden traer `<`/`>`/comillas escritas a mano, y sin escapar se interpretarían como HTML real dentro de la vista previa).
+- Enganchado igual que las otras: `switchConfig('reglamento')` para cuando se entra a la pestaña, y `loadReglamento()` para que ya se vea con el texto real apenas carga el panel.
+
+### 🔎 Verificado
+- Con sesión real de superadmin: la vista previa carga con el texto real de los 4 artículos; se actualiza al escribir en título o contenido; una prueba con `<b>etiquetas</b>` escrita a mano en el contenido se mostró como texto plano (escapada), no como HTML real.
+
+### 📂 Archivos modificados
+- `web/admin.html`, `web/js/admin/admin-config-core.js`
+
 ## 📅 [2026-12-03c] — Vista previa en vivo también en "Avisos y promociones"
 
 ### 🤔 Contexto

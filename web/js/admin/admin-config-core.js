@@ -13,6 +13,7 @@ function switchConfig(tab, navItem) {
   if (tab === 'apariencia') { buildIconSelectors(); }
   if (tab === 'portada')    { initPortadaPreview(); }
   if (tab === 'avisos')     { initAvisoPreview(); }
+  if (tab === 'reglamento') { initReglamentoPreview(); }
 }
 
 /* ══════════════════════════════════════════════════ */
@@ -76,6 +77,34 @@ function loadReglamento() {
     if (data.titulo)    document.getElementById('reg-titulo').value = data.titulo;
     if (data.contenido) document.getElementById('reg-contenido').value = data.contenido;
   } catch (e) { /* ignore */ }
+  renderReglamentoPreview();
+}
+
+/* ── Vista previa del reglamento: mismos estilos que #reglamento-titulo
+   / #reglamento-contenido en index.html (ver applyReglamento() ahí) —
+   es solo título + texto con white-space:pre-line, no hace falta iframe
+   ni duplicar un diseño más elaborado. ── */
+function renderReglamentoPreview() {
+  const cont = document.getElementById('reglamentoPreviewCard');
+  if (!cont) return;
+  const titulo    = document.getElementById('reg-titulo').value.trim()    || 'Reglamento de Tenencia Responsable';
+  const contenido = document.getElementById('reg-contenido').value.trim() || 'El contenido del reglamento aparecerá aquí...';
+  cont.innerHTML = `
+    <div style="text-align:center; margin-bottom:14px;">
+      <div style="font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--orange); margin-bottom:4px;">Marco normativo</div>
+      <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:.95rem; color:var(--gray-1);">${escapeHtml(titulo)}</div>
+    </div>
+    <div style="background:var(--white); border:1px solid var(--gray-4); border-radius:var(--radius); padding:14px; font-size:.78rem; line-height:1.7; color:var(--gray-1); white-space:pre-line;">${escapeHtml(contenido)}</div>
+  `;
+}
+function initReglamentoPreview() {
+  renderReglamentoPreview();
+  const panel = document.getElementById('cfg-reglamento');
+  if (!panel || panel.dataset.previewWired) return;
+  panel.dataset.previewWired = '1';
+  panel.addEventListener('input', (e) => {
+    if (e.target.matches('input, textarea')) renderReglamentoPreview();
+  });
 }
 
 function previewMunImg(input, targetId) {
