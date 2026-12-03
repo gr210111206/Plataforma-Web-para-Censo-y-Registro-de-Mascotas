@@ -9,6 +9,18 @@
 // cambiado a "art-prev", un id que no existe: la imagen se recortaba en
 // pantalla pero nunca llegaba al campo real que guarda el artículo).
 const PREV_ID_POR_INPUT = { 'art-img': 'art-banner-prev', 'aviso-img': 'aviso-prev' };
+const INPUT_ID_POR_PREV = Object.fromEntries(Object.entries(PREV_ID_POR_INPUT).map(([input, prev]) => [prev, input]));
+
+// Botón "✕" sobre la vista previa (ver htmlVistaPreviaRecorte en
+// admin-image-crop.js) — antes no había forma de quitar una imagen ya
+// puesta: el input de archivo solo sirve para AGREGAR una, así que si la
+// persona se arrepentía no le quedaba más que subir otra encima.
+function quitarVistaPreviaImagen(prevId) {
+  document.getElementById(prevId).innerHTML = '';
+  const inputId = INPUT_ID_POR_PREV[prevId];
+  if (inputId) document.getElementById(inputId).value = '';
+}
+
 function handleDrop(e, inputId) {
   e.preventDefault();
   e.currentTarget.classList.remove('drag-over');

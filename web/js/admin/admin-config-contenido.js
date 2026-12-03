@@ -144,8 +144,13 @@ async function saveAviso() {
     banner_color: '#F27A00', icono: '📢',
     fecha_inicio: document.getElementById('aviso-inicio').value || null,
     fecha_fin: document.getElementById('aviso-fin').value || null,
+    // Siempre se manda (aunque sea null): el servidor solo toca las
+    // columnas cuyo nombre llega en el body (array_key_exists en
+    // contenido.php), así que omitirla cuando se quitó la imagen dejaba
+    // la anterior guardada para siempre, aunque la vista previa ya
+    // estuviera vacía.
+    imagen: imgEl ? imgEl.src : null,
   };
-  if (imgEl) datos.imagen = imgEl.src;
 
   try {
     if (editingAvisoId !== null) {
@@ -198,7 +203,7 @@ function editAviso(id) {
   document.getElementById('aviso-desc').value = unescapeHtmlEntities(a.descripcion || '');
   document.getElementById('aviso-inicio').value = a.fecha_inicio || '';
   document.getElementById('aviso-fin').value = a.fecha_fin || '';
-  document.getElementById('aviso-prev').innerHTML = a.imagen ? htmlVistaPreviaRecorte(a.imagen, 'Vista previa del banner') : '';
+  document.getElementById('aviso-prev').innerHTML = a.imagen ? htmlVistaPreviaRecorte(a.imagen, 'Vista previa del banner', 'aviso-prev') : '';
   document.getElementById('avisoSaveBtn').innerHTML = ICON_SAVE + ' Guardar cambios';
   document.getElementById('avisoCancelBtn').style.display = 'inline-flex';
   document.getElementById('aviso-titulo').scrollIntoView({ behavior: 'smooth', block: 'center' });

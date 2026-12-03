@@ -2,6 +2,24 @@
 
 Este documento registra cronológicamente todos los cambios, mejoras, correcciones y actualizaciones realizadas en la plataforma web y base de datos del proyecto. Nota: en entradas anteriores al 2026-09-10 el proyecto se refería a sí mismo internamente como "REMAC" — se dejó tal cual en el cuerpo de esas entradas por ser un registro histórico, aunque el nombre ya no se usa (ver entrada del 2026-09-10).
 
+## 📅 [2026-12-03] — Botón para quitar la imagen de la vista previa (Avisos y Artículos) — antes no se podía quitar una vez puesta
+
+### 🤔 Contexto
+El usuario notó que, al subir una imagen al banner de un aviso (o a la portada de un artículo), no había ninguna forma de quitarla desde la vista previa — el campo de archivo solo sirve para AGREGAR una imagen, así que si se arrepentía, su única opción era subir otra encima.
+
+### 🔍 Causas y 🔧 Cambios
+
+**Se agregó un botón "✕" sobre la vista previa.** `htmlVistaPreviaRecorte()` (`web/js/admin/admin-image-crop.js`), que arma el HTML de la vista previa recortada y la comparten el banner de Avisos (`aviso-prev`) y la portada de Artículos (`art-banner-prev`), ahora recibe el id del contenedor y envuelve la imagen en un botón circular con un ícono de línea (✕) en la esquina superior derecha. Al hacer clic llama a la función nueva `quitarVistaPreviaImagen()` (`web/js/admin/admin-config-shared.js`), que vacía el contenedor y limpia también el `<input type="file">` asociado (mapa `INPUT_ID_POR_PREV`, el inverso de `PREV_ID_POR_INPUT` que ya existía). Estilo nuevo en `web/admin.html` (`.img-prev-wrap` / `.img-prev-remove`).
+
+**Quitar la imagen y guardar no la borraba de verdad.** `saveAviso()` (`admin-config-contenido.js`) y `saveArticulo()` (`admin-articulos.js`) solo mandaban el campo `imagen` al servidor cuando SÍ había una (`if (imgEl) datos.imagen = ...`); si se había quitado, el campo simplemente no se incluía en el body. El endpoint de actualización (`PUT /api/campanas` y `PUT /api/articulos`, en `contenido.php`) solo toca las columnas cuyo nombre llega en el body (`array_key_exists`), así que omitir el campo dejaba la imagen vieja guardada para siempre en la base de datos, aunque la vista previa ya se viera vacía. Ahora ambas funciones siempre mandan `imagen` (con valor `null` cuando se quitó), para que el servidor sí la borre.
+
+### 🔎 Verificado
+- Probado con sesión real de superadmin contra el Apache + MySQL locales de XAMPP (arrancados para esta prueba, estaban apagados): se creó un aviso de prueba con imagen, se confirmó en la base de datos que se guardó, se quitó con el botón nuevo, se guardó, y se confirmó en la base de datos que el campo `imagen` quedó en `NULL` de verdad (no solo vacío en pantalla) — después se borró el aviso de prueba.
+- De paso se encontró y corrigió un problema **preexistente** del entorno local, sin relación con este cambio: a la base de datos local le faltaba la tabla `sesiones` (el respaldo de producción importado antes era de una fecha anterior a la migración `0003_2026-10-24_sesiones_multiples.sql`), lo que impedía iniciar sesión. Se aplicó esa migración, ya pendiente, contra la base local.
+
+### 📂 Archivos modificados
+- `web/admin.html`, `web/js/admin/admin-image-crop.js`, `web/js/admin/admin-config-shared.js`, `web/js/admin/admin-config-contenido.js`, `web/js/admin/admin-articulos.js`
+
 ## 📅 [2026-11-24d] — Menú propio para los filtros de Seguimiento (Especie/Estatus), con íconos de línea y colores reales
 
 ### 🤔 Contexto

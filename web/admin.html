@@ -664,6 +664,20 @@
     .banner-drop-text { font-size: .82rem; color: var(--gray-2); }
     .banner-drop-text strong { color: var(--orange); }
 
+    /* ── Quitar imagen de la vista previa (banner de Avisos / portada de Artículos) ── */
+    .img-prev-wrap { position: relative; display: inline-block; max-width: 420px; width: 100%; }
+    .img-prev-remove {
+      position: absolute; top: 10px; right: 10px;
+      width: 28px; height: 28px;
+      border: none; border-radius: 50%;
+      background: rgba(20, 20, 20, .55);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .img-prev-remove:hover { background: var(--red); }
+
     /* ── FAQ table inline ── */
     .faq-mgmt-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .faq-mgmt-table { background: white; border: 1px solid var(--gray-4); border-radius: var(--radius); overflow: hidden; }

@@ -173,9 +173,11 @@ async function saveArticulo() {
   if (!titulo) { showToast('El título es obligatorio', 'error'); return; }
   if (!soloTexto && !contenido.includes('<img')) { showToast('El contenido no puede estar vacío', 'error'); return; }
 
-  const payload = { titulo, contenido, imagen_icono: articuloIconoSeleccionado };
   const imgEl = document.querySelector('#art-banner-prev img');
-  if (imgEl) payload.imagen = imgEl.src;
+  // Siempre se manda (aunque sea null): ver el mismo comentario en
+  // saveAviso(), admin-config-contenido.js — el servidor solo toca la
+  // columna si su nombre llega en el body.
+  const payload = { titulo, contenido, imagen_icono: articuloIconoSeleccionado, imagen: imgEl ? imgEl.src : null };
 
   try {
     if (editingArticuloId !== null) {
@@ -217,7 +219,7 @@ function editarArticulo(id) {
   document.getElementById('art-titulo').value = unescapeHtmlEntities(a.titulo);
   document.getElementById('wysiwygEditor').innerHTML = a.contenido;
   document.getElementById('art-img').value = '';
-  document.getElementById('art-banner-prev').innerHTML = a.imagen ? htmlVistaPreviaRecorte(a.imagen, 'Vista previa de la imagen de portada') : '';
+  document.getElementById('art-banner-prev').innerHTML = a.imagen ? htmlVistaPreviaRecorte(a.imagen, 'Vista previa de la imagen de portada', 'art-banner-prev') : '';
   // Si el artículo ya tenía un emoji libre (de antes de este cambio, no
   // una de las 4 llaves de ARTICLE_ICONS), se deja "perro" seleccionado
   // en vez de intentar adivinar cuál de los 4 nuevos le queda mejor.

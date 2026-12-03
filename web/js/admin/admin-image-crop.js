@@ -160,8 +160,13 @@ function cancelImageCrop() {
 // de "Ajustar imagen" y que la tarjeta de la portada — antes era una franja
 // de 120px de alto con object-fit:cover que volvía a recortar la imagen y
 // no se parecía a lo que se veía al ajustarla.
-function htmlVistaPreviaRecorte(src, alt) {
-  return `<img src="${src}" alt="${alt}" style="display:block; width:100%; max-width:420px; aspect-ratio:2.5/1; object-fit:cover; border-radius:var(--radius); margin-top:6px; border:1px solid var(--gray-4);" />`;
+function htmlVistaPreviaRecorte(src, alt, prevId) {
+  return `<div class="img-prev-wrap" style="margin-top:6px;">
+    <img src="${src}" alt="${alt}" style="display:block; width:100%; aspect-ratio:2.5/1; object-fit:cover; border-radius:var(--radius); border:1px solid var(--gray-4);" />
+    <button type="button" class="img-prev-remove" onclick="quitarVistaPreviaImagen('${prevId}')" aria-label="Quitar imagen" title="Quitar imagen">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+    </button>
+  </div>`;
 }
 
 function applyImageCrop() {
@@ -187,7 +192,7 @@ function applyImageCrop() {
   const optimized = canvas.toDataURL('image/jpeg', 0.85);
 
   const el = document.getElementById(s.targetPrevId);
-  if (el) el.innerHTML = htmlVistaPreviaRecorte(optimized, 'Vista previa de la imagen');
+  if (el) el.innerHTML = htmlVistaPreviaRecorte(optimized, 'Vista previa de la imagen', s.targetPrevId);
   cropState = null;
   closeModal('modal-image-crop');
   showToast('Imagen ajustada', 'success');
